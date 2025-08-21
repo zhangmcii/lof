@@ -9,9 +9,9 @@ function backend_to_remote() {
 
     # mac芯片为M4，指定平台为 linux/amd64
     if sysctl -n machdep.cpu.brand_string | grep -q "Apple"; then
-      docker build --platform linux/amd64 -t nizhenshi/flasky_backend .
+      docker build --platform linux/amd64 -t nizhenshi/flasky_backend ./backend
     else
-      docker build -t nizhenshi/flasky_backend .
+      docker build -t nizhenshi/flasky_backend ./backend
     fi
     docker save -o flasky_backend.tar nizhenshi/flasky_backend
 

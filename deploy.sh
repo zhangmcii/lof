@@ -1,5 +1,5 @@
-source /Users/v/Documents/proj/blog/blog_front/deploy/front.sh
-source backend.sh
+source ./frontend/deploy/front.sh
+source ./backend/backend.sh
 
 function run_container() {
   echo "传入参数为:  $1"
@@ -33,7 +33,7 @@ function deploy_front(){
 
 function deploy_backend() {
     backend_to_remote
-    run_container "backend"
+    # run_container "backend"
 }
 
 function deploy() {
@@ -46,4 +46,4 @@ function deploy() {
     run_container "backend"
 }
 
-deploy_front
+deploy_backend
